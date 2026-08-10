@@ -6,6 +6,9 @@ import 'package:data/data.dart'; // Nanti export Supabase dari data package
 
 import 'src/features/menu/presentation/menu_grid_screen.dart';
 
+import 'src/features/auth/presentation/login_screen.dart';
+import 'src/features/auth/application/auth_controller.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
@@ -23,11 +26,13 @@ void main() async {
   );
 }
 
-class PosApp extends StatelessWidget {
+class PosApp extends ConsumerWidget {
   const PosApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authControllerProvider);
+
     return MaterialApp(
       title: 'Warunk Kopi Azhars - POS',
       theme: ThemeData(
@@ -37,7 +42,18 @@ class PosApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const MenuGridScreen(),
+      home: authState.when(
+        data: (staff) {
+          if (staff == null) {
+            return const LoginScreen();
+          }
+          return const MenuGridScreen();
+        },
+        loading: () => const Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        ),
+        error: (error, stack) => const LoginScreen(),
+      ),
       debugShowCheckedModeBanner: false,
     );
   }

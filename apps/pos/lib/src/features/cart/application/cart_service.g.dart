@@ -41,7 +41,7 @@ final class CartServiceProvider
   }
 }
 
-String _$cartServiceHash() => r'909c6c472863dc61e0d72096f050c3cafdfccfef';
+String _$cartServiceHash() => r'a03e04ea5eddcc56589b3ae3482ed62171ebc386';
 
 abstract class _$CartService extends $Notifier<List<CartItem>> {
   List<CartItem> build();
