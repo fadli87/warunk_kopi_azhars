@@ -41,7 +41,7 @@ final class AuthControllerProvider
   }
 }
 
-String _$authControllerHash() => r'9a05b2f18a5e545f23903aa3cd77943715456278';
+String _$authControllerHash() => r'1ceb11af2989deea7599c0b594dca426251e1550';
 
 abstract class _$AuthController extends $Notifier<AsyncValue<Staff?>> {
   AsyncValue<Staff?> build();

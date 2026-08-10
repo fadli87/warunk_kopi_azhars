@@ -1,8 +1,9 @@
 import 'package:core/core.dart';
 import 'package:data/data.dart';
-import 'package:drift/drift.dart' as drift;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../domain/cart_item.dart';
+import '../../auth/application/auth_controller.dart';
 
 part 'cart_service.g.dart';
 
@@ -18,20 +19,16 @@ class CartService extends _$CartService {
     final index = stateList.indexWhere((item) => item.menuItem.id == menuItem.id);
 
     if (index >= 0) {
-      // Exist, increment qty
       final item = stateList[index];
       stateList[index] = item.copyWith(quantity: item.quantity + 1);
     } else {
-      // Not exist, add new
       stateList.add(CartItem(menuItem: menuItem, quantity: 1));
     }
     state = stateList;
   }
 
   void removeItem(String menuItemId) {
-    final stateList = state.toList();
-    stateList.removeWhere((item) => item.menuItem.id == menuItemId);
-    state = stateList;
+    state = state.where((item) => item.menuItem.id != menuItemId).toList();
   }
 
   void updateQuantity(String menuItemId, int quantity) {
@@ -39,13 +36,12 @@ class CartService extends _$CartService {
       removeItem(menuItemId);
       return;
     }
-    final stateList = state.toList();
-    final index = stateList.indexWhere((item) => item.menuItem.id == menuItemId);
-    if (index >= 0) {
-      final item = stateList[index];
-      stateList[index] = item.copyWith(quantity: quantity);
-      state = stateList;
-    }
+    state = state.map((item) {
+      if (item.menuItem.id == menuItemId) {
+        return item.copyWith(quantity: quantity);
+      }
+      return item;
+    }).toList();
   }
 
   double get subtotal {
@@ -56,37 +52,33 @@ class CartService extends _$CartService {
     state = [];
   }
 
-  Future<void> checkout(String customerName) async {
-    if (state.isEmpty) return;
+  /// Checkout: save order to Supabase and return the order number
+  Future<String> checkout(String orderType) async {
+    if (state.isEmpty) throw Exception('Cart is empty');
 
-    final orderDao = ref.read(orderDaoProvider);
-    final orderId = DateTime.now().millisecondsSinceEpoch.toString();
+    final staff = ref.read(authControllerProvider).value;
+    if (staff == null) throw Exception('Not logged in');
 
-    // Mapping CartItems to LocalOrderItemsCompanion
-    final items = state.map((cartItem) {
-      return LocalOrderItemsCompanion.insert(
-        id: '${orderId}_${cartItem.menuItem.id}',
-        orderId: orderId,
-        menuItemId: cartItem.menuItem.id,
-        qty: cartItem.quantity,
-        unitPrice: cartItem.menuItem.basePrice,
-        notes: cartItem.notes != null ? drift.Value(cartItem.notes!) : const drift.Value.absent(),
-      );
-    }).toList();
+    final orderRepo = ref.read(orderRepositoryProvider);
 
-    final order = LocalOrdersCompanion.insert(
-      id: orderId,
-      outletId: 'default_outlet', // Hardcoded for now
-      orderNumber: 'ORD-$orderId',
-      source: 'pos_counter',
-      status: 'completed',
-      paymentTiming: 'pay_first',
-      subtotal: drift.Value(subtotal),
-      grandTotal: drift.Value(subtotal),
-      createdAt: DateTime.now(),
+    final items = state
+        .map((cartItem) => {
+              'menu_item_id': cartItem.menuItem.id,
+              'qty': cartItem.quantity,
+              'unit_price': cartItem.menuItem.basePrice,
+            })
+        .toList();
+
+    final orderNumber = await orderRepo.createOrder(
+      outletId: staff.outletId,
+      staffId: staff.id,
+      orderType: orderType,
+      items: items,
+      subtotal: subtotal,
     );
 
-    await orderDao.insertOrderWithItems(order, items);
     clearCart();
+    return orderNumber;
   }
 }
+
