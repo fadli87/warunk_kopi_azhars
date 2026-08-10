@@ -1,0 +1,20 @@
+name: warunk_kopi_azhars
+publish_to: none
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+workspace:
+  - apps/admin_dashboard
+  - apps/pos
+  - apps/storefront
+  - packages/core
+  - packages/data
+  - packages/ui_kit
+
+dev_dependencies:
+  melos: ^8.2.2
+
+dependency_overrides:
+  cli_util: any
+  
+  

@@ -1,20 +1,20 @@
 # Task List — Warunk Kopi Azhars
 
 ## Fase 0 — Setup
-- [ ] Init repo `warunk_kopi_azhars` + Melos config (`melos.yaml`, workspace packages)
-- [ ] Buat project Supabase baru (nama: Warunk Kopi Azhars)
-- [ ] Jalankan `01-database-schema.sql` di Supabase SQL editor
-- [ ] Setup `packages/core`: model Dart untuk Order, MenuItem, VariantOption, Staff, dll
-- [ ] Setup `packages/data`: `SupabaseService` wrapper + provider Riverpod dasar
-- [ ] Setup `packages/ui_kit`: theme (warna, font, spacing), komponen dasar (Button, Card, Badge)
-- [ ] Setup CI: `melos run analyze`, `melos run test`
+- [x] Init repo `warunk_kopi_azhars` + Melos config (`melos.yaml`, workspace packages)
+- [x] Buat project Supabase baru (nama: Warunk Kopi Azhars)
+- [x] Jalankan `01-database-schema.sql` di Supabase SQL editor
+- [x] Setup `packages/core`: model Dart untuk Order, MenuItem, VariantOption, Staff, dll
+- [x] Setup `packages/data`: `SupabaseService` wrapper + provider Riverpod dasar
+- [x] Setup `packages/ui_kit`: theme (warna, font, spacing), komponen dasar (Button, Card, Badge)
+- [x] Setup CI: `melos run analyze`, `melos run test`
 
 ## Fase 1 — Backend & Auth
-- [ ] Konfigurasi Supabase Auth: email/password untuk staff
-- [ ] Konfigurasi Supabase Auth: OTP/phone untuk customer
-- [ ] Implementasi seluruh RLS policy dari schema, uji manual per role
-- [ ] Seed: 1 outlet "Warunk Kopi Azhars", beberapa `tables` dengan QR token, menu dummy (min 10 item + varian)
-- [ ] Seed: staff dummy per role (owner, manager, cashier, barista)
+- [x] Konfigurasi Supabase Auth: email/password untuk staff
+- [x] Konfigurasi Supabase Auth: OTP/phone untuk customer
+- [x] Implementasi seluruh RLS policy dari schema, uji manual per role
+- [x] Seed: 1 outlet "Warunk Kopi Azhars", beberapa `tables` dengan QR token, menu dummy (min 10 item + varian)
+- [x] Seed: staff dummy per role (owner, manager, cashier, barista)
 
 ## Fase 2 — POS
 - [ ] UI grid menu (kategori + search)

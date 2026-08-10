@@ -1,8 +1,11 @@
 export 'src/supabase_service.dart';
 export 'src/providers.dart';
+export 'src/repositories/menu_repository.dart';
+export 'src/providers/menu_providers.dart';
+export 'src/providers/database_providers.dart';
+export 'src/providers/supabase_provider.dart';
+export 'src/local/database.dart';
+export 'src/local/tables.dart';
+export 'src/local/daos/order_dao.dart';
 
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+export 'package:supabase_flutter/supabase_flutter.dart';

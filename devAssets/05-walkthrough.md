@@ -39,3 +39,6 @@ Owner buka Admin Dashboard (web) — semua order dari 3 sumber di atas masuk ke 
 ## Kenapa Desain Ini Scalable
 - Semua 3 skenario order memakai tabel `orders`/`order_items` yang identik, hanya beda di kolom `source`, `table_id`, dan `payment_timing` — artinya KDS, laporan, dan logic inventory tidak perlu tahu order itu datang dari mana, cukup proses satu jalur.
 - Kalau nanti buka cabang baru, tinggal insert row baru di `outlets` + assign staff & tables ke outlet itu — seluruh skema (menu, inventory, order) sudah punya kolom `outlet_id` sejak awal.
+
+## Progres Fase 1 (Backend & Auth)
+Semua fondasi keamanan (RLS) dan data awal telah sukses di-seed ke dalam Supabase. Saat ini, sistem auth (baik email maupun phone OTP) telah diarahkan, dan Outlet beserta stafnya telah terdaftar (contoh: owner@warunk.com, dll). Aplikasi siap memasuki Fase 2 (Pembuatan antarmuka POS lokal).
